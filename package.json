@@ -1,1 +1,19 @@
-{"name":"blackfox-tv-module","version":"1.0.0","description":"TizenBrew application module: full-screen launcher for a self-hosted home page on the local network.","packageType":"app","appName":"BLACKFOX TV","appPath":"app/index.html","keys":[],"license":"MIT"}
+{
+  "name": "blackfox-tv-module",
+  "version": "0.1.0",
+  "description": "BLACKFOX TV — interface plein écran pour Smart TV Samsung (module TizenBrew)",
+  "packageType": "app",
+  "appName": "BLACKFOX TV",
+  "appPath": "app/index.html",
+  "keys": [
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
+    "ColorF0Red",
+    "ColorF1Green",
+    "ColorF2Yellow",
+    "ColorF3Blue"
+  ],
+  "license": "MIT"
+}
