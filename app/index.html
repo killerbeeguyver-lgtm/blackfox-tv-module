@@ -1,39 +1,30 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920, height=1080">
-  <title>BLACKFOX TV</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <div id="bg"></div>
-
-  <nav id="sidebar">
-    <div class="brand">
-      <div class="brand-mark">◆</div>
-      <div>
-        <div class="brand-name">BLACKFOX TV</div>
-        <div class="brand-sub">L'Ordre du Renard</div>
-      </div>
-    </div>
-    <ul id="menu"></ul>
-    <div id="clock"></div>
-  </nav>
-
-  <main id="content">
-    <header id="hero">
-      <div id="hero-kicker"></div>
-      <h1 id="hero-title"></h1>
-      <p id="hero-text"></p>
-    </header>
-    <div id="rows"></div>
-  </main>
-
-  <div id="toast"></div>
-
-  <script src="js/config.js"></script>
-  <script src="js/tmdb.js"></script>
-  <script src="js/app.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>BLACKFOX TV</title>
+<style>html,body{margin:0;height:100%;background:#05070c;color:#fff;font-family:"SamsungOne",sans-serif;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#3a0710 0%,#05070c 65%)}
+#b{position:absolute;top:30%;width:100%;text-align:center}
+h1{font-size:72px;letter-spacing:6px;font-style:italic;margin:0;text-shadow:0 0 30px rgba(255,31,61,.6)}h1 b{color:#ff1f3d}
+small{display:block;font-size:20px;letter-spacing:12px;color:#c9cbd6;margin:10px 0 30px}
+p{font-size:26px;color:#aab}input{font-size:34px;padding:14px 22px;width:560px;border-radius:14px;border:3px solid #ff1f3d;background:#111;color:#fff;text-align:center}
+button{font-size:30px;padding:14px 34px;margin:18px 8px;border-radius:14px;border:0;background:rgba(255,255,255,.15);color:#fff}
+button:focus,input:focus{outline:none;background:#fff;color:#05070c;box-shadow:0 0 0 4px #ff1f3d,0 0 30px rgba(255,31,61,.6)}
+#dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff1f3d;margin-right:12px;animation:p 1s infinite alternate}@keyframes p{to{opacity:.2}}</style></head>
+<body><div id="bg"></div><div id="b"><h1>BLACKFOX <b>TV</b></h1><small>L'ORDRE DU RENARD</small><p id="s"><span id="dot"></span>Connexion au serveur...</p>
+<div id="f" style="display:none"><p>Adresse du serveur BLACKFOX sur le réseau local (ex. 192.168.1.20:8500)</p>
+<input id="a"><br><button id="ok">Connecter</button><button id="re">Réessayer</button></div></div>
+<script>
+/* Lanceur : ouvre l'interface servie par le serveur local. L'adresse saisie une fois reste sur la TV. */
+var K="blackfox_server",s=document.getElementById("s"),f=document.getElementById("f"),a=document.getElementById("a"),tries=0;
+function url(v){v=(v||"").replace(/\s/g,"");if(!v)return"";if(!/^https?:\/\//.test(v))v="http://"+v;if(!/:\d+/.test(v.replace(/^https?:\/\//,"")))v+=":8500";return v.replace(/\/+$/,"")+"/"}
+function ask(m){s.textContent=m;f.style.display="block";a.value=(localStorage.getItem(K)||"192.168.1.").replace(/^https?:\/\//,"").replace(/\/$/,"");a.focus()}
+function go(){var u=url(localStorage.getItem(K));if(!u)return ask("Premier lancement");
+ s.innerHTML='<span id="dot"></span>Connexion à '+u;f.style.display="none";var x=new XMLHttpRequest();x.timeout=6000;
+ x.onload=function(){location.replace(u)};
+ x.onerror=x.ontimeout=function(){if(++tries<4){setTimeout(go,4000);return}ask("Serveur injoignable : "+u+" (le PC est-il allumé ?)")};
+ try{x.open("GET",u+"api/status?"+Date.now());x.send()}catch(e){location.replace(u)}}
+document.getElementById("ok").onclick=function(){var u=url(a.value);if(u){localStorage.setItem(K,u);tries=0;go()}};
+document.getElementById("re").onclick=function(){tries=0;go()};
+document.addEventListener("keydown",function(e){var k=e.keyCode,ok=document.getElementById("ok"),re=document.getElementById("re");
+ if(k===40)(document.activeElement===a?ok:re).focus();if(k===38)a.focus();if(k===39&&document.activeElement===ok)re.focus();if(k===37&&document.activeElement===re)ok.focus();
+ if(k===10009){try{tizen.application.getCurrentApplication().exit()}catch(x){}}});
+go();
+</script></body></html>

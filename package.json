@@ -1,7 +1,7 @@
 {
   "name": "blackfox-tv-module",
-  "version": "0.1.0",
-  "description": "BLACKFOX TV — interface plein écran pour Smart TV Samsung (module TizenBrew)",
+  "version": "1.1.0",
+  "description": "TizenBrew application module: full-screen launcher that opens a self-hosted home page on the local network.",
   "packageType": "app",
   "appName": "BLACKFOX TV",
   "appPath": "app/index.html",
@@ -15,5 +15,9 @@
     "ColorF2Yellow",
     "ColorF3Blue"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/killerbeeguyver-lgtm/blackfox-tv-module"
+  }
 }

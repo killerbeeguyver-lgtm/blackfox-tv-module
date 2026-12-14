@@ -1,18 +1,19 @@
-# BLACKFOX TV — L'Ordre du Renard
+# blackfox-tv-module
 
-Interface plein écran pour Smart TV Samsung (Tizen), distribuée comme **module TizenBrew**.
+TizenBrew application module. Opens the BLACKFOX TV interface served on the local network in full screen on a Samsung Tizen TV.
 
-- Menu latéral : Accueil, Japon & Animes, Films, Séries, Corée, Chine, International, Applications, Réglages
-- Affiches officielles via TMDB (clé saisie sur la télé, jamais dans le code)
-- Lancement direct de Netflix, YouTube, Crunchyroll, Prime Video, Disney+
-- Navigation complète à la télécommande (flèches, OK, Retour)
+- No address, account or media is stored in this repository.
+- On first launch the module asks for the server address (for example `192.168.1.20:8500`; the port defaults to 8500) and remembers it on the TV. If the server is briefly unreachable (PC waking up), it retries before asking again.
 
-## Installation sur la télé
+## Install
 
-1. Installer TizenBrew sur la TV Samsung.
-2. Dans TizenBrew : *Module Manager* → *Add GitHub module* → `killerbeeguyver-lgtm/blackfox-tv-module`.
-3. Lancer **BLACKFOX TV**, puis *Réglages* → *Saisir la clé* pour activer les affiches TMDB.
+In TizenBrew: Module Manager > Add, then enter:
 
-## Licence
+```
+gh/killerbeeguyver-lgtm/blackfox-tv-module
+```
 
-MIT
+TizenBrew loads modules through jsDelivr, which serves GitHub repositories directly (no npm publication needed).
+To open BLACKFOX TV automatically when TizenBrew starts, set it as the auto-launch module in TizenBrew's module list.
+
+License: MIT
