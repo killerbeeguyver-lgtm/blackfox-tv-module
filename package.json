@@ -1,6 +1,6 @@
 {
   "name": "blackfox-tv-module",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "TizenBrew application module: full-screen launcher that opens a self-hosted home page on the local network.",
   "packageType": "app",
   "appName": "BLACKFOX TV",

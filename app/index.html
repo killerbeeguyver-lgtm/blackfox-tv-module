@@ -16,7 +16,13 @@ button:focus,input:focus{outline:none;background:#fff;color:#05070c;box-shadow:0
 var K="blackfox_server",s=document.getElementById("s"),f=document.getElementById("f"),a=document.getElementById("a"),tries=0;
 function url(v){v=(v||"").replace(/\s/g,"");if(!v)return"";if(!/^https?:\/\//.test(v))v="http://"+v;if(!/:\d+/.test(v.replace(/^https?:\/\//,"")))v+=":8500";return v.replace(/\/+$/,"")+"/"}
 function ask(m){s.textContent=m;f.style.display="block";a.value=(localStorage.getItem(K)||"192.168.1.").replace(/^https?:\/\//,"").replace(/\/$/,"");a.focus()}
-function go(){var u=url(localStorage.getItem(K));if(!u)return ask("Premier lancement");
+/* Premier lancement : recherche automatique du serveur BLACKFOX sur le reseau local (port 8500). */
+function scan(){var nets=["192.168.1.","192.168.0.","192.168.2.","10.0.0."],left=0,found=false;s.innerHTML='<span id="dot"></span>Recherche du serveur BLACKFOX...';
+ nets.forEach(function(n){for(var i=1;i<255;i++)(function(h){left++;var x=new XMLHttpRequest();x.timeout=3500;
+  x.onload=function(){left--;if(!found&&x.status===200&&/services/.test(x.responseText)){found=true;localStorage.setItem(K,h);go()}};
+  x.onerror=x.ontimeout=function(){left--;if(!left&&!found)ask("Serveur introuvable automatiquement")};
+  try{x.open("GET",h+"api/status");x.send()}catch(e){left--}})("http://"+n+i+":8500/")})}
+function go(){var u=url(localStorage.getItem(K));if(!u)return scan();
  s.innerHTML='<span id="dot"></span>Connexion à '+u;f.style.display="none";var x=new XMLHttpRequest();x.timeout=6000;
  x.onload=function(){location.replace(u)};
  x.onerror=x.ontimeout=function(){if(++tries<4){setTimeout(go,4000);return}ask("Serveur injoignable : "+u+" (le PC est-il allumé ?)")};
